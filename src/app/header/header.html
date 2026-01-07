@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/">Todo App 📝</a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavDropdown"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+
+        @if (isLoggedIn) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/todo">Todo</a>
+          </li>
+        }
+
+        <!-- ACCOUNT DROPDOWN -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+          >
+            Account
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+
+            @if (!isLoggedIn) {
+              <li>
+                <a class="dropdown-item" routerLink="/login">Login</a>
+              </li>
+            }
+
+            @if (isLoggedIn) {
+              <li>
+                <button
+                  class="dropdown-item text-danger"
+                  (click)="logout()"
+                >
+                  Logout
+                </button>
+              </li>
+            }
+
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
